@@ -1,0 +1,24 @@
+/* Motion vocabulary. Four moves, all on var(--ease):
+   1. rise    content enters 12px below and fades in, staggered by --i
+   2. reveal  page titles slide up word by word from a clipped line
+   3. pop     dialogs and new stickies scale in with a small overshoot
+   4. pill    the active tab pill slides and stretches (components.css) */
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.94); } }
+@keyframes reveal { from { transform: translateY(105%); } }
+@keyframes ping { 0% { opacity: .7; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+.enter { animation: rise var(--t-slow) var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+
+.reveal .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.reveal .w > span { display: inline-block; animation: reveal .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 55ms); }
+
+.live-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: 0 0 auto; }
+.live-dot::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--good);
+  animation: ping 1.8s var(--ease) infinite; }
+
+.skeleton { border-radius: 10px; background: linear-gradient(90deg, var(--well) 0%, color-mix(in srgb, var(--well) 40%, transparent) 50%, var(--well) 100%);
+  background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }

@@ -1,0 +1,131 @@
+/* The whiteboard: full-screen canvas, floating bars, tool rail, facilitator panel, nodes. */
+
+.canvas { position: fixed; inset: 0; }
+.canvas .react-flow { --xy-background-color: transparent; }
+.canvas--hand .react-flow__pane { cursor: grab; }
+.canvas--sticky .react-flow__pane, .canvas--text .react-flow__pane, .canvas--zone .react-flow__pane { cursor: crosshair; }
+.react-flow__selection { background: color-mix(in srgb, var(--primary) 8%, transparent); border: 1px solid var(--primary); border-radius: 6px; }
+.react-flow__edge-path { stroke: var(--muted); stroke-width: 1.8; }
+.react-flow__edge.selected .react-flow__edge-path { stroke: var(--primary); }
+.react-flow__connection-path { stroke: var(--primary); stroke-width: 1.8; }
+
+/* Floating bars */
+.bbar { position: absolute; z-index: 10; top: 16px; display: flex; align-items: center; gap: 10px; }
+.bbar--left { left: 16px; }
+.bbar--right { right: 16px; }
+.canvas:has(.fpanel) .bbar--right { right: 372px; }
+.bbar__title { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px 0 4px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--rim); box-shadow: var(--shadow); backdrop-filter: blur(14px); }
+.bbar__title input { width: 24ch; height: 32px; border: 0; outline: 0; padding: 0 12px; border-radius: 999px; background: transparent;
+  font-weight: 600; font-size: var(--fs-lg); letter-spacing: -.01em; transition: background-color .2s; }
+.bbar__title input:hover, .bbar__title input:focus { background: var(--well); }
+.bbar__saved { font-size: var(--fs-sm); font-weight: 600; }
+.icon-btn { backdrop-filter: blur(14px); }
+.icon-btn--sm { width: 26px; height: 26px; box-shadow: none; }
+
+/* Tool rail: reuses .dock, positioned inside the canvas */
+.btools { position: absolute; z-index: 10; left: 16px; top: 0; bottom: 0; margin: auto 0; height: fit-content; display: flex; align-items: center; gap: 10px; }
+.btools__rail { position: static; margin: 0; }
+.btools__tones { display: grid; grid-template-columns: repeat(2, 22px); gap: 8px; padding: 10px; border-radius: var(--r-tile);
+  background: var(--raised); box-shadow: var(--shadow-pop); animation: pop var(--t-fast) var(--ease-spring); }
+
+/* Zoom */
+.zoombar { position: absolute; z-index: 10; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--rim); box-shadow: var(--shadow); backdrop-filter: blur(14px); }
+.zoombar button { height: 32px; min-width: 32px; border-radius: 999px; display: grid; place-items: center; transition: background-color .2s; }
+.zoombar button:hover { background: var(--well); }
+.zoombar__pct { padding: 0 8px; font-size: var(--fs-sm); font-weight: 700; }
+.zoombar__sep { width: 1px; height: 18px; background: var(--line-2); margin: 0 2px; }
+
+.canvas__hint { position: absolute; z-index: 10; left: 50%; bottom: 20px; translate: -50% 0; padding: 8px 14px; border-radius: 999px;
+  background: var(--pill); color: var(--on-pill); font-size: var(--fs-sm); font-weight: 600; animation: rise var(--t-med) var(--ease-spring); pointer-events: none; }
+
+/* Facilitator panel */
+.fpanel { position: absolute; z-index: 10; top: 16px; right: 16px; bottom: 16px; width: 340px; padding: 16px; overflow-y: auto;
+  backdrop-filter: blur(18px); background: color-mix(in srgb, var(--raised) 82%, transparent); animation: panel-in var(--t-slow) var(--ease); }
+@keyframes panel-in { from { opacity: 0; transform: translateX(24px); } }
+.fpanel__head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.fpanel__head .tpl-mini__ico { margin: 0; }
+.fpanel__title { font-weight: 600; font-size: var(--fs-lg); letter-spacing: -.01em; }
+.fpanel__sec { padding: 16px 0 4px; }
+.fpanel__sec + .fpanel__sec { border-top: 1px solid var(--line); }
+.fpanel__label { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: var(--fs-xs); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em; }
+.fpanel .steps-bar span.on { background: var(--tone); }
+.fsteps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; }
+.fstep { width: 100%; display: flex; gap: 12px; align-items: flex-start; padding: 8px; text-align: left; border-radius: 12px; transition: background-color .2s; }
+.fstep:hover { background: var(--well); }
+.fstep b { display: block; font-weight: 600; }
+.fstep .muted { display: block; font-size: var(--fs-sm); line-height: 1.35; }
+.fstep__box { width: 24px; height: 24px; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-xs); font-weight: 700;
+  border: 1.5px solid var(--line-2); color: var(--muted); transition: background-color var(--t-med) var(--ease), border-color .2s, color .2s; }
+.fstep[aria-pressed='true'] .fstep__box { background: var(--tone); border-color: transparent; color: #fff; animation: pop var(--t-med) var(--ease-spring); }
+.fstep[aria-pressed='true'] b { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line-2); }
+
+.factions { display: grid; gap: 8px; margin-top: 12px; }
+.faction { display: flex; gap: 12px; align-items: flex-start; padding: 12px; text-align: left; border-radius: var(--r-tile);
+  background: var(--surface); border: 1px solid var(--line); transition: border-color .2s, transform .2s var(--ease), box-shadow .2s var(--ease); }
+.faction:hover:not(:disabled) { border-color: var(--tone); transform: translateY(-1px); box-shadow: var(--shadow); }
+.faction:disabled { opacity: .6; cursor: progress; }
+.faction b { display: block; font-weight: 600; }
+.faction .muted { display: block; font-size: var(--fs-sm); line-height: 1.35; }
+.faction__ico { width: 30px; height: 30px; flex: 0 0 auto; border-radius: 10px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--tone) 20%, transparent); color: color-mix(in srgb, var(--tone) 60%, var(--text)); }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.fsummary { margin-top: 12px; padding: 12px; border-radius: var(--r-tile); background: color-mix(in srgb, var(--tone) 10%, var(--surface)); animation: rise var(--t-med) var(--ease); }
+.fsummary p { white-space: pre-wrap; margin: 8px 0 12px; font-size: var(--fs-md); }
+
+/* Nodes */
+.react-flow__node { font-family: var(--font); }
+/* animate the inner element: React Flow positions the node wrapper with transform */
+.react-flow__node.is-new > .sticky { animation: pop .5s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 90ms); }
+
+.sticky { position: relative; width: 100%; height: 100%; padding: 16px; border-radius: 6px; overflow: hidden; display: flex;
+  background: var(--paper); color: var(--paper-ink); box-shadow: var(--shadow-note); transition: box-shadow .2s, transform .2s var(--ease); }
+.react-flow__node-sticky.dragging .sticky { transform: rotate(-1.5deg) scale(1.02); box-shadow: var(--shadow-pop); }
+.sticky p { margin: 0; font-weight: 600; line-height: 1.3; letter-spacing: -.005em; overflow-wrap: anywhere; white-space: pre-wrap; }
+.sticky__ph { color: color-mix(in srgb, var(--paper-ink) 40%, transparent); font-weight: 500; font-size: 14px; }
+.sticky__ai { position: absolute; right: 8px; bottom: 8px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: #ffffff8c; color: var(--paper-ink); }
+.node-input { width: 100%; height: 100%; resize: none; border: 0; outline: 0; background: transparent; padding: 0; color: inherit;
+  font-weight: 600; line-height: 1.3; }
+
+.zone { width: 100%; height: 100%; border-radius: 22px; padding: 18px 20px;
+  background: color-mix(in srgb, var(--tone) 9%, color-mix(in srgb, var(--surface) 70%, transparent));
+  border: 1.5px solid color-mix(in srgb, var(--tone) 32%, transparent); }
+.react-flow__node-zone.selected .zone { border-color: var(--tone); }
+.zone__head { display: flex; align-items: center; gap: 10px; cursor: grab; }
+.zone__head .dot { --tone: inherit; width: 10px; height: 10px; background: var(--tone); }
+.zone__title { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.zone__title-input { font-size: 22px; font-weight: 700; letter-spacing: -.02em; height: 30px; }
+.zone__hint { margin-top: 4px; color: var(--muted); font-size: var(--fs-md); }
+
+.tnode { width: 100%; height: 100%; }
+.tnode__text, .tnode textarea { font-size: 18px; font-weight: 600; line-height: 1.4; white-space: pre-wrap; color: var(--text); }
+.react-flow__node-text.selected .tnode { outline: 1px dashed var(--line-2); outline-offset: 6px; border-radius: 4px; }
+
+/* Handles show on hover only */
+.hnd.react-flow__handle { width: 10px; height: 10px; border: 2px solid var(--raised); background: var(--primary); opacity: 0; transition: opacity .15s; }
+.react-flow__node:hover .hnd, .react-flow__node.selected .hnd { opacity: 1; }
+.react-flow__node-zone .hnd { display: none; }
+
+.rz-line.react-flow__resize-control.line { border-color: var(--primary); }
+.rz-handle.react-flow__resize-control.handle { width: 9px; height: 9px; border-radius: 3px; background: var(--raised); border: 1.5px solid var(--primary); }
+
+/* Node toolbar: colour swatches + actions */
+.ntool { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 999px; background: var(--raised); box-shadow: var(--shadow-pop);
+  animation: fade var(--t-fast) var(--ease); } /* fade only: React Flow positions the toolbar with transform */
+.ntool__swatch { width: 22px; height: 22px; border-radius: 50%; background: var(--paper); border: 2px solid var(--raised);
+  box-shadow: 0 0 0 1px var(--line-2); transition: transform .15s var(--ease); }
+.ntool__swatch:hover { transform: scale(1.12); }
+.ntool__swatch[aria-pressed='true'], .ntool__swatch[aria-checked='true'] { box-shadow: 0 0 0 2px var(--text); }
+.ntool__sep { width: 1px; height: 18px; background: var(--line-2); margin: 0 2px; }
+.ntool__btn { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); }
+.ntool__btn:hover { background: var(--well); color: var(--text); }
+
+@media (width <= 900px) {
+  .fpanel { top: auto; height: 55vh; left: 16px; width: auto; }
+  .canvas:has(.fpanel) .bbar--right { right: 16px; }
+  .bbar__title input { width: 14ch; }
+}

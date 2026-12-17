@@ -1,0 +1,149 @@
+/* ThinkFlow design tokens. Every colour, size and curve in the app comes from here.
+   Palette and scale follow the Folka reference (docs/DESIGN.md). */
+
+:root {
+  /* type */
+  --font: 'Urbanist Variable', 'Urbanist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 12.5px;
+  --fs-md: 13.5px;
+  --fs-base: 14px;
+  --fs-lg: 15px;
+  --fs-xl: 17px;
+  --fs-2xl: 20px;
+  --fs-3xl: 22px;
+  --fs-4xl: 26px;
+  --fs-display: 34px;
+
+  /* ground and surfaces */
+  --bg: #f2efe9;
+  --glow-a: #f3dccb;
+  --glow-b: #d7e3ee;
+  --glow-c: #f4e6c4;
+  --surface: #ffffff9e;   /* glass card */
+  --surface-2: #f7f5f0;
+  --raised: #fdfcf9;      /* popovers, menus */
+  --rim: #ffffffd9;       /* card edge highlight */
+  --well: #1e242a0e;      /* hover fill, inset tracks */
+  --line: #1e242a17;
+  --line-2: #1e242a29;
+
+  /* text */
+  --text: #1d2226;
+  --muted: #646a70;
+  --faint: #868c91;
+
+  /* ink pills and the dock */
+  --pill: #22272c;
+  --on-pill: #f6f4ef;
+  --side: #22272c;
+  --on-side: #f1f2f3;
+  --side-dim: #f1f2f39e;
+  --side-hover: #ffffff1a;
+  --side-pill: #f2cd6a;   /* the one warm accent on dark */
+  --on-side-pill: #2b2100;
+
+  /* brand + status */
+  --primary: #3f6a92;
+  --on-primary: #f7f9fb;
+  --good: #3f8a5c;
+  --warn: #9a6200;
+  --bad: #c0493c;
+
+  /* tones: used for templates, zones and stickies */
+  --saffron: #dba53a;
+  --pine: #6b93b8;
+  --sky: #7fa7d6;
+  --coral: #de7a64;
+  --plum: #c98a6b;
+  --olive: #a3a86a;
+  --teal: #5ea3a3;
+  --slate: #7c8790;
+  --soft: 14%;
+
+  /* sticky paper (light pastel of each tone) */
+  --paper-saffron: #f7dc9c;
+  --paper-pine: #d3e0ec;
+  --paper-sky: #c7dcf3;
+  --paper-coral: #f6c7bc;
+  --paper-plum: #f1d5c6;
+  --paper-olive: #d8e6b4;
+  --paper-teal: #b6e3e1;
+  --paper-slate: #d3d9df;
+  --paper-ink: #1d2226;
+
+  /* shape */
+  --r-card: 24px;
+  --r-tile: 16px;
+  --r-ctl: 12px;
+  --shadow: 0 1px 0 #ffffffb3 inset, 0 20px 44px -30px #3c32284d;
+  --shadow-pop: 0 24px 60px -18px #28241e4d, 0 2px 6px #28241e14;
+  --shadow-note: 0 1px 0 #ffffff80 inset, 0 10px 22px -14px #3c322866, 0 1px 2px #3c322814;
+
+  /* layout */
+  --app-max: 1840px;
+  --dock-w: 60px;
+  --dock-x: 20px;
+  --gutter: clamp(16px, 1.6vw, 28px);
+  --gap: 16px;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .5, 1);
+  --t-fast: .18s;
+  --t-med: .32s;
+  --t-slow: .6s;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #121416;
+  --glow-a: #de7a6424;
+  --glow-b: #6b93b833;
+  --glow-c: #f2cd6a0f;
+  --surface: #ffffff0b;
+  --surface-2: #1c1f22;
+  --raised: #23272a;
+  --rim: #ffffff12;
+  --well: #ffffff0f;
+  --line: #ffffff14;
+  --line-2: #ffffff29;
+  --text: #eeefee;
+  --muted: #a6aaad;
+  --faint: #83878a;
+  --pill: #eeefee;
+  --on-pill: #1d2226;
+  --side: #1b1e21;
+  --on-side: #eeefee;
+  --side-dim: #eeefee99;
+  --side-hover: #ffffff14;
+  --primary: #9dbde0;
+  --on-primary: #10202f;
+  --good: #7cc896;
+  --warn: #ecc069;
+  --bad: #f09a8e;
+  --saffron: #ecc069;
+  --pine: #8fb3d6;
+  --sky: #9cc0ea;
+  --coral: #f0998a;
+  --plum: #e2a98c;
+  --olive: #c2c58c;
+  --teal: #85c4c4;
+  --slate: #a2acb4;
+  --soft: 18%;
+  --paper-saffron: #e9c97a;
+  --paper-pine: #a9c2da;
+  --paper-sky: #a6c4e6;
+  --paper-coral: #e8aa9c;
+  --paper-plum: #ddb7a3;
+  --paper-olive: #c3d39a;
+  --paper-teal: #99cfcc;
+  --paper-slate: #b8c1c9;
+  --paper-ink: #1d2226;
+  --shadow: 0 1px 0 #ffffff0a inset, 0 20px 44px -30px #000c;
+  --shadow-pop: 0 24px 60px -18px #000000bf, 0 0 0 1px #ffffff14;
+  --shadow-note: 0 10px 22px -14px #000c, 0 1px 2px #0006;
+  color-scheme: dark;
+}
